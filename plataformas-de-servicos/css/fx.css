@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap");
+/* HubStudio fx — efeitos inspirados em "revelação com recorte" e "assentar".
+   Camada aditiva: só ativa com JS e sem prefers-reduced-motion.
+   Usa translate/rotate/scale para não conflitar com `transform` do site. */
+@media (prefers-reduced-motion: no-preference) {
+  .fx-on .fx-line, .fx-on .fx-settle { transition: none; }
+  .fx-on .fx-line:not(.fx-in) { opacity: 0; clip-path: inset(0 0 100% 0); translate: 0 .5em; }
+  .fx-on .fx-line.fx-in { animation: fx-linha 1s cubic-bezier(.16,1,.3,1) both; }
+  .fx-on .fx-settle:not(.fx-in) { opacity: 0; translate: -1.25rem 2rem; rotate: 5deg; scale: .94; }
+  .fx-on .fx-settle.fx-in { animation: fx-assentar 1.2s cubic-bezier(.2,.9,.25,1) var(--fx-d, 0s) both; }
+}
+@keyframes fx-linha {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); translate: 0 .5em; }
+  to   { opacity: 1; clip-path: inset(0 0 -20% 0); translate: 0 0; }
+}
+@keyframes fx-assentar {
+  0%   { opacity: 0; translate: -1.25rem 2rem; rotate: 5deg; scale: .94; }
+  45%  { opacity: 1; }
+  72%  { translate: .25rem -.25rem; rotate: -.8deg; scale: 1.01; }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+}
+
+/* ---------- Estilo Paperlex: rótulos mono ---------- */
+.kicker, .status-line, .steps__n, .fn__n, .step__n, .meter__n, .frame__tag, .row__n, .fx-browser__url {
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.kicker::before, .status-line::before { content: "[ "; opacity: .6; }
+.kicker::after, .status-line::after { content: " ]"; opacity: .6; }
+
+/* ---------- Estilo Paperlex: moldura de janela nas prévias ---------- */
+.fx-browser { display: block; width: 100%; border: 1px solid color-mix(in oklab, currentColor 22%, transparent); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 24px 48px -24px rgb(0 0 0 / .45); }
+.fx-browser__bar { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; background: #e6edf0; color: #31404c; border-bottom: 1px solid #c4d3da; }
+.fx-browser__bar i { width: .6rem; height: .6rem; border-radius: 50%; background: #9fb1bc; flex: none; }
+.fx-browser__bar i:nth-child(1) { background: #e5877b; } .fx-browser__bar i:nth-child(2) { background: #e8c35e; } .fx-browser__bar i:nth-child(3) { background: #7fc796; }
+.fx-browser__url { margin-left: .5rem; font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-browser > img { display: block; width: 100%; height: auto; border-radius: 0 !important; box-shadow: none !important; border: 0 !important; }
+
+/* ---------- Entrada do hero (ao carregar) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .fx-on .fx-up { animation: fx-subir .9s cubic-bezier(.16,1,.3,1) var(--fx-d, 0s) both; }
+}
+@keyframes fx-subir { from { opacity: 0; translate: 0 1.4rem; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- Menu: botão que vira X + painel com transição ---------- */
+.fx-menu-toggle { display: none; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1rem; margin-left: auto; border: 1px solid color-mix(in oklab, currentColor 35%, transparent); border-radius: 999px; background: transparent; color: inherit; font-weight: 600; font-size: .9375rem; line-height: 1; font-family: inherit; cursor: pointer; }
+.fx-menu-toggle:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.fx-lines { display: grid; gap: 5px; width: 16px; }
+.fx-lines i { height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s ease; }
+.fx-menu-toggle[aria-expanded="true"] .fx-lines i:first-child { transform: translateY(3.5px) rotate(45deg); }
+.fx-menu-toggle[aria-expanded="true"] .fx-lines i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.fx-nav-cta { display: none; }
+.fx-mobile .fx-menu-toggle { display: inline-flex; }
+.fx-mobile.fx-has-toggle .btn { display: none; }
+.fx-mobile .fx-nav.is-open { display: flex !important; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; padding: .5rem 1.25rem 1.25rem; background: var(--fx-panel-bg, #fff); border-bottom: 1px solid color-mix(in oklab, currentColor 20%, transparent); box-shadow: 0 24px 40px -22px rgb(0 0 0 / .45); z-index: 60; }
+.fx-mobile .fx-nav ul { display: flex; flex-direction: column; gap: 0; width: 100%; }
+.fx-mobile .fx-nav a { display: flex; align-items: center; min-height: 3.25rem; padding: 0 .25rem; font-size: 1.1rem; border-bottom: 1px solid color-mix(in oklab, currentColor 14%, transparent); text-decoration: none; }
+.fx-mobile .fx-nav.is-open .fx-nav-cta { display: flex; justify-content: center; margin-top: 1rem; border: 1px solid currentColor; border-radius: 999px; font-weight: 600; }
+header nav a[aria-current="true"] { background: color-mix(in oklab, currentColor 12%, transparent); border-radius: 999px; }
+.fx-mobile .fx-nav a[aria-current="true"] { border-radius: 0; background: color-mix(in oklab, currentColor 8%, transparent); }
+header.fx-scrolled { box-shadow: 0 14px 30px -22px rgb(0 0 0 / .5); }
+@media (prefers-reduced-motion: no-preference) {
+  .nav.is-open, .fx-nav.is-open { animation: fx-menu .35s cubic-bezier(.16,1,.3,1) both; }
+  .nav.is-open a, .fx-nav.is-open a { animation: fx-subir .5s cubic-bezier(.16,1,.3,1) both; }
+  .nav.is-open li:nth-child(2) a { animation-delay: .04s; } .nav.is-open li:nth-child(3) a { animation-delay: .08s; }
+  .nav.is-open li:nth-child(4) a { animation-delay: .12s; } .nav.is-open li:nth-child(5) a { animation-delay: .16s; }
+  .fx-nav.is-open > a:last-child { animation-delay: .2s; }
+  header { transition: box-shadow .2s ease; }
+}
+@keyframes fx-menu { from { opacity: 0; translate: 0 -.75rem; } to { opacity: 1; translate: 0 0; } }
